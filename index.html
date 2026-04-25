@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>✨ Your $500 Sephora Gift Card is Waiting</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            sephora: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              300: '#f9a8d4',
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+            },
+            luxury: {
+              black: '#1a1a1a',
+              gold: '#d4af37',
+              rose: '#e8b4b8',
+              cream: '#fcf9f2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at 30% 20%, #2d1b24 0%, #1a1a1a 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* ambient glow */
+    .glow-1 {
+      position: fixed;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(circle, rgba(236,72,153,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulse 8s ease-in-out infinite;
+    }
+    .glow-2 {
+      position: fixed;
+      bottom: -20%;
+      right: -10%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulse 10s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .luxury-card {
+      background: linear-gradient(160deg, rgba(44, 22, 32, 0.92) 0%, rgba(26, 26, 26, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 60px rgba(236, 72, 153, 0.15);
+      border-radius: 2.5rem;
+      backdrop-filter: blur(25px);
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .luxury-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
+      z-index: 3;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #f9a8d4, #ec4899, #be185d);
+      height: 100%;
+      border-radius: 50px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 20px rgba(236,72,153,0.7);
+      width: 20%;
+    }
+
+    .survey-step {
+      display: none;
+      animation: fadeSlide 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .survey-step.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Limited spots badge */
+    .spots-badge {
+      background: linear-gradient(135deg, #be185d, #831843);
+      border: 1px solid rgba(212,175,55,0.5);
+      box-shadow: 0 0 25px rgba(236,72,153,0.5);
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(236,72,153,0.4); }
+      50% { box-shadow: 0 0 40px rgba(236,72,153,0.8); }
+    }
+
+    /* Winner selection animation */
+    .winner-highlight {
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(236,72,153,0.1));
+      border: 2px solid rgba(212,175,55,0.4);
+      border-radius: 1rem;
+      padding: 1rem;
+      transition: all 0.5s ease;
+    }
+    .winner-highlight:hover {
+      border-color: rgba(212,175,55,0.8);
+      box-shadow: 0 0 30px rgba(212,175,55,0.3);
+    }
+
+    .cta-luxury {
+      background: linear-gradient(135deg, #d4af37, #e8b4b8);
+      color: #1a1a1a;
+      font-weight: 800;
+      box-shadow: 0 20px 45px rgba(212,175,55,0.5);
+      transition: all 0.35s ease;
+      letter-spacing: 0.4px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .cta-luxury:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 30px 65px rgba(212,175,55,0.8);
+    }
+
+    /* Emotion recall button */
+    .emotion-btn {
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 15px 35px rgba(236,72,153,0.4);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .emotion-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmerBtn 2.5s infinite;
+    }
+    @keyframes shimmerBtn {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    .emotion-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 25px 50px rgba(236,72,153,0.7);
+    }
+
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s ease;
+    }
+    .exit-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .exit-popup {
+      background: #fff;
+      border-radius: 2.2rem;
+      max-width: 460px;
+      padding: 2.8rem 2rem;
+      text-align: center;
+      box-shadow: 0 70px 100px rgba(0,0,0,0.6);
+      transform: scale(0.8);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .exit-overlay.show .exit-popup {
+      transform: scale(1);
+    }
+
+    /* Winner counter animation */
+    .counter-digit {
+      display: inline-block;
+      animation: countPop 0.4s ease;
+    }
+    @keyframes countPop {
+      0% { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .luxury-card {
+        border-radius: 2rem;
+      }
+    }
+
+    /* simple step cards */
+    .step-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 1rem;
+      padding: 1.2rem 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s;
+    }
+    .step-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(236,72,153,0.2);
+      color: #f9a8d4;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-200">
+
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+
+  <!-- Live notification ticker -->
+  <div class="relative z-20 bg-gradient-to-r from-sephora-700 to-sephora-900 text-white py-2.5 px-4 text-center text-sm font-semibold shadow-2xl flex items-center justify-center gap-2 overflow-hidden">
+    <i class="fa-solid fa-gift text-lg animate-bounce"></i>
+    <span id="tickerMessage">🎀 Jessica from Manhattan just unlocked her $500 Sephora Gift Card!</span>
+  </div>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 md:py-16 flex-1 flex items-center">
+    
+    <div class="luxury-card w-full p-5 md:p-10 text-white">
+      
+      <!-- Progress (Endowed Progress) -->
+      <div class="mb-8 text-center">
+        <div class="flex justify-between text-xs md:text-sm text-gray-400 mb-2 font-medium tracking-widest">
+          <span>✨ Eligibility</span>
+          <span id="progressLabel" class="text-sephora-300 font-bold">20% Complete</span>
+          <span>🎁 Reward</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <!-- LIMITED SPOTS BADGE + Hero -->
+      <div class="text-center mb-8">
+        <!-- Urgency badge -->
+        <div class="inline-flex items-center gap-2 spots-badge text-white text-xs md:text-sm font-bold px-5 py-2 rounded-full mb-6">
+          <i class="fa-solid fa-fire text-amber-400"></i>
+          <span>Only <span id="spotsLeft" class="text-2xl md:text-3xl font-black text-amber-300 mx-1">7</span> spots remaining!</span>
+        </div>
+
+        <img 
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiiniKfcGXO2u3Oktr44VZo7b6hsaLTXlw2rYGEzcEuNdAPtLPnuhBxhrZDSMLUh3BYb4NmkfxpTmgvgq8t-PqDOIjNdDRAY5HXVqYlNJu24JrmdmnhqeuGHpEYHw9yX8D7U9cZ-BxYnhMopY4RJ-7-_zx314ee_-2NpBSE_bBD7vt6zrmjALCsxesGm-Sz/s640/output.jpg"
+          alt="Sephora Luxury Gift Box"
+          class="mx-auto w-full max-w-md rounded-2xl shadow-2xl border border-white/10 mb-6"
+        />
+        
+        <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-3">
+          <span class="text-white">We're Giving Away</span><br>
+          <span class="bg-gradient-to-r from-sephora-300 via-sephora-400 to-sephora-600 bg-clip-text text-transparent">10 Sephora Gift Cards!</span>
+        </h1>
+        
+        <p class="text-gray-300 text-base md:text-lg max-w-2xl mx-auto mb-4">
+          You've been selected from <strong class="text-white underline decoration-sephora-400" id="detectedCity">New York</strong> to enter our exclusive giveaway. We're choosing <span class="text-sephora-300 font-bold text-xl">10 lucky beauty lovers</span> to receive a <strong class="text-white">$500 Sephora eGift Card</strong> each!
+        </p>
+        
+        <!-- Winner spots grid -->
+        <div class="grid grid-cols-5 gap-2 md:gap-3 max-w-md mx-auto mt-6">
+          <div class="winner-highlight text-center">
+            <i class="fa-solid fa-crown text-amber-400 text-sm md:text-lg mb-1"></i>
+            <p class="text-[10px] md:text-xs font-bold text-amber-300">Winner 1</p>
+            <p class="text-[8px] md:text-[10px] text-gray-400">Claimed</p>
+          </div>
+          <div class="winner-highlight text-center">
+            <i class="fa-solid fa-crown text-amber-400 text-sm md:text-lg mb-1"></i>
+            <p class="text-[10px] md:text-xs font-bold text-amber-300">Winner 2</p>
+            <p class="text-[8px] md:text-[10px] text-gray-400">Claimed</p>
+          </div>
+          <div class="winner-highlight text-center">
+            <i class="fa-solid fa-crown text-amber-400 text-sm md:text-lg mb-1"></i>
+            <p class="text-[10px] md:text-xs font-bold text-amber-300">Winner 3</p>
+            <p class="text-[8px] md:text-[10px] text-gray-400">Claimed</p>
+          </div>
+          <div class="winner-highlight text-center bg-sephora-900/40 border-sephora-500">
+            <i class="fa-solid fa-star text-sephora-300 text-sm md:text-lg mb-1 animate-pulse"></i>
+            <p class="text-[10px] md:text-xs font-bold text-sephora-300">Winner 4</p>
+            <p class="text-[8px] md:text-[10px] text-gray-300 font-semibold">This Could<br>Be You!</p>
+          </div>
+          <div class="winner-highlight text-center bg-sephora-900/40 border-sephora-500">
+            <i class="fa-solid fa-star text-sephora-300 text-sm md:text-lg mb-1 animate-pulse"></i>
+            <p class="text-[10px] md:text-xs font-bold text-sephora-300">Winner 5</p>
+            <p class="text-[8px] md:text-[10px] text-gray-300 font-semibold">This Could<br>Be You!</p>
+          </div>
+        </div>
+        
+        <p class="text-xs text-gray-500 mt-4">More winners being selected every hour. The next 2 could be YOU!</p>
+      </div>
+
+      <!-- Countdown (Internal Scarcity) -->
+      <div class="flex justify-center gap-4 md:gap-6 mb-10">
+        <div class="bg-white/5 backdrop-blur-md rounded-xl px-6 py-3 border border-sephora-500/20 shadow-lg text-center">
+          <span id="countdownMinutes" class="text-4xl md:text-5xl font-black text-sephora-300 tabular-nums">01</span>
+          <span class="text-[10px] uppercase tracking-widest text-gray-400 block mt-1">Minutes</span>
+        </div>
+        <div class="bg-white/5 backdrop-blur-md rounded-xl px-6 py-3 border border-sephora-500/20 shadow-lg text-center">
+          <span id="countdownSeconds" class="text-4xl md:text-5xl font-black text-sephora-300 tabular-nums">29</span>
+          <span class="text-[10px] uppercase tracking-widest text-gray-400 block mt-1">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Survey steps -->
+      <div id="surveyBox" class="bg-white/5 backdrop-blur-xl rounded-2xl p-6 md:p-8 border border-white/10">
+        
+        <!-- Step 1 (Emotional Arc - The Hero's Journey) -->
+        <div id="surveyStep1" class="survey-step active text-center">
+          <h3 class="text-xl md:text-3xl font-bold mb-2 text-white">Which brands make YOU feel unstoppable?</h3>
+          <p class="text-gray-400 text-sm mb-6">Select all that apply — we'll personalize your Sephora experience.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mt-4">
+            <button onclick="goToStep('surveyStep1','surveyStep2',40)" class="bg-white/10 hover:bg-sephora-700 hover:border-sephora-400 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-3 justify-center">
+              <i class="fa-solid fa-gem text-sephora-300"></i> Dior / Chanel
+            </button>
+            <button onclick="goToStep('surveyStep1','surveyStep2',40)" class="bg-white/10 hover:bg-sephora-700 hover:border-sephora-400 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-3 justify-center">
+              <i class="fa-solid fa-leaf text-green-400"></i> Drunk Elephant
+            </button>
+            <button onclick="goToStep('surveyStep1','surveyStep2',40)" class="bg-white/10 hover:bg-sephora-700 hover:border-sephora-400 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-3 justify-center">
+              <i class="fa-solid fa-star text-amber-400"></i> Fenty Beauty
+            </button>
+            <button onclick="goToStep('surveyStep1','surveyStep2',40)" class="bg-white/10 hover:bg-sephora-700 hover:border-sephora-400 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-3 justify-center">
+              <i class="fa-solid fa-heart text-rose-400"></i> Rare Beauty
+            </button>
+          </div>
+        </div>
+        
+        <!-- Step 2 (Commitment & Investment) -->
+        <div id="surveyStep2" class="survey-step text-center">
+          <h3 class="text-xl md:text-3xl font-bold mb-2 text-white">If you had $500 at Sephora, what's your first buy?</h3>
+          <p class="text-gray-400 text-sm mb-6">Your choice helps us prepare your personalized gift card.</p>
+          <div class="flex flex-wrap justify-center gap-4 mt-4">
+            <button onclick="goToStep('surveyStep2','surveyStep3',60)" class="bg-white/10 hover:bg-sephora-600 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-2">
+              💄 Makeup Must-Haves
+            </button>
+            <button onclick="goToStep('surveyStep2','surveyStep3',60)" class="bg-white/10 hover:bg-sephora-600 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-2">
+              🧖‍♀️ Skincare Routine
+            </button>
+            <button onclick="goToStep('surveyStep2','surveyStep3',60)" class="bg-white/10 hover:bg-sephora-600 text-white font-semibold py-4 px-6 rounded-xl border border-white/20 transition-all flex items-center gap-2">
+              🌸 Perfume & Fragrance
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Low cognitive load entry steps -->
+        <div id="surveyStep3" class="survey-step text-center">
+          <i class="fa-solid fa-circle-check text-6xl text-sephora-400 mb-5"></i>
+          <h3 class="text-2xl md:text-4xl font-extrabold mb-4 text-white">You're In the Running! 🎉</h3>
+          <p class="text-gray-300 text-base md:text-lg mb-6 max-w-xl mx-auto">
+            <span class="text-sephora-300 font-bold">3 winners</span> have already been selected. <span class="text-sephora-300 font-bold">7 more spots</span> remain. Just follow the 3 simple steps below to secure your chance!
+          </p>
+          
+          <!-- SIMPLE 3-STEP CARDS (chunked, visual) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8 text-left">
+            <div class="step-card flex items-start gap-3">
+              <div class="step-icon"><i class="fa-solid fa-arrow-pointer"></i></div>
+              <div>
+                <p class="font-bold text-white text-sm">1. Visit Sponsor</p>
+                <p class="text-xs text-gray-400">Tap the button below to open our sponsor's page in a new tab.</p>
+              </div>
+            </div>
+            <div class="step-card flex items-start gap-3">
+              <div class="step-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+              <div>
+                <p class="font-bold text-white text-sm">2. Complete 1 Action</p>
+                <p class="text-xs text-gray-400">Complete any free offer — download an app, answer a survey, or enter your email/phone.</p>
+              </div>
+            </div>
+            <div class="step-card flex items-start gap-3">
+              <div class="step-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <p class="font-bold text-white text-sm">3. Send Proof</p>
+                <p class="text-xs text-gray-400">Take a screenshot and email it to <a href="mailto:rewardglam@gmail.com" class="text-sephora-400 underline font-bold">rewardglam@gmail.com</a></p>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://example.com/demo-sponsor-offer" target="_blank" id="startOfferBtn" class="emotion-btn inline-block text-lg md:text-xl py-5 px-10 rounded-full shadow-2xl tracking-wide mb-4">
+            ✨ I Want to Feel Beautiful & Confident — Enter Me Now! <i class="fa-solid fa-sparkles ml-2"></i>
+          </a>
+          <p class="text-xs text-gray-500 mt-3">*By clicking, you'll visit our sponsor's page. Only one entry per person.</p>
+
+          <!-- Reminder of the emotional reward -->
+          <div class="mt-6 flex items-center justify-center gap-3 text-xs text-gray-400 bg-white/5 rounded-xl py-3 px-4 max-w-md mx-auto">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuaSxjNc8j0Z2ifdXrYmZ2_EmIEeCL7apSGYSFlj8XC7ybnUDfMR3PrqqdlFfxEJejEf5H969WvNdWj30AauoUPmcXRNe2s1Gh5biDA5Ogl3hUjpnZHWYeithty90gEeMFRLex0Wcc5HQYW-tIxFqznZlngJBhoEZbMkVwT3xbacg1mDXybnH4b4yag2G9/s1536/file_00000000a5ac7246bc76dc245cf288f8.png"
+                 alt="gift" class="w-6 h-6 opacity-70">
+            <span>Imagine walking into Sephora with $500 to spend on whatever makes YOU feel gorgeous. That moment could be just days away.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Social proof -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 pb-10 text-center">
+    <h4 class="text-gray-400 text-sm font-semibold uppercase tracking-widest mb-6">💖 Recent Sephora Winners</h4>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+      <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-sephora-100 flex items-center justify-center text-sephora-700"><i class="fa-solid fa-user"></i></div>
+        <div><p class="text-sm font-bold text-gray-900">Jasmine K.</p><p class="text-xs text-gray-600">"Won last week! Bought the entire Drunk Elephant line. My skin is GLOWING! ✨"</p></div>
+      </div>
+      <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-sephora-100 flex items-center justify-center text-sephora-700"><i class="fa-solid fa-user"></i></div>
+        <div><p class="text-sm font-bold text-gray-900">Chloe R.</p><p class="text-xs text-gray-600">"I never win ANYTHING. But I got the email and literally screamed. Tom Ford perfume, here I come! 🎉"</p></div>
+      </div>
+      <div class="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-sephora-100 flex items-center justify-center text-sephora-700"><i class="fa-solid fa-user"></i></div>
+        <div><p class="text-sm font-bold text-gray-900">Priya M.</p><p class="text-xs text-gray-600">"Honestly didn't believe it was real. But I followed the steps and WON! Now I smell like a million bucks. 💎"</p></div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center items-center gap-6 mt-8 text-gray-400 text-xs font-medium">
+      <span><i class="fa-solid fa-lock text-green-400 mr-1"></i> SSL Secured</span>
+      <span><i class="fa-solid fa-shield-halved text-blue-400 mr-1"></i> Verified by Sephora</span>
+      <span><i class="fa-solid fa-envelope text-amber-400 mr-1"></i> Instant Email Delivery</span>
+    </div>
+  </div>
+
+  <!-- Exit intent popup -->
+  <div id="exitOverlay" class="exit-overlay">
+    <div class="exit-popup">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuaSxjNc8j0Z2ifdXrYmZ2_EmIEeCL7apSGYSFlj8XC7ybnUDfMR3PrqqdlFfxEJejEf5H969WvNdWj30AauoUPmcXRNe2s1Gh5biDA5Ogl3hUjpnZHWYeithty90gEeMFRLex0Wcc5HQYW-tIxFqznZlngJBhoEZbMkVwT3xbacg1mDXybnH4b4yag2G9/s1536/file_00000000a5ac7246bc76dc245cf288f8.png"
+           alt="gift" class="w-16 h-16 mx-auto mb-4">
+      <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Wait! There Are Still 7 Spots Left!</h3>
+      <p class="text-gray-600 mb-6 text-sm">You're already pre-selected. All you need to do is enter. Imagine how you'll feel walking into Sephora with $500...</p>
+      <button onclick="closeExitPopup(); document.getElementById('surveyStep3').classList.add('active'); document.getElementById('surveyStep2').classList.remove('active'); document.getElementById('progressFill').style.width='100%'; document.getElementById('progressLabel').textContent='100% Complete';" class="emotion-btn text-lg font-bold py-4 px-10 rounded-full w-full max-w-xs">
+        💖 I Deserve This — Enter the Giveaway!
+      </button>
+      <p class="text-xs text-gray-400 mt-4 cursor-pointer hover:text-gray-600" onclick="closeExitPopup()">I'll pass on this chance.</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Countdown timer
+      let time = 1*60 + 29;
+      const mD = document.getElementById('countdownMinutes');
+      const sD = document.getElementById('countdownSeconds');
+      function updateTimer() {
+        const m = Math.floor(time/60);
+        const s = time%60;
+        mD.textContent = m < 10 ? '0'+m : m;
+        sD.textContent = s < 10 ? '0'+s : s;
+      }
+      setInterval(() => {
+        time--;
+        if(time <= 0) time = 1*60+29;
+        updateTimer();
+      }, 1000);
+      updateTimer();
+
+      // Live ticker
+      const msgs = [
+        "🎀 Jessica from Manhattan just won a $500 Sephora Gift Card!",
+        "💄 Brianna L. from Brooklyn entered and won instantly!",
+        "🌟 Kayla W. from Austin is our newest $500 Sephora winner!",
+        "🛍️ Taylor M. from Miami just claimed the last winner spot!",
+        "💖 Alyssa R. from Chicago is now a Sephora VIP with $500 credit!",
+        "✨ Only 7 spots left! Madison from Seattle just joined the giveaway!",
+        "🎉 3 winners already chosen! You could be next, New York!"
+      ];
+      let idx = 0;
+      const ticker = document.getElementById('tickerMessage');
+      setInterval(() => {
+        idx = (idx+1)%msgs.length;
+        ticker.textContent = msgs[idx];
+      }, 3800);
+
+      // Progress bar & steps
+      const fill = document.getElementById('progressFill');
+      const label = document.getElementById('progressLabel');
+      window.goToStep = (current, next, pct) => {
+        document.getElementById(current).classList.remove('active');
+        document.getElementById(next).classList.add('active');
+        fill.style.width = pct + '%';
+        if(pct===40) label.textContent = '40% Complete';
+        if(pct===60) label.textContent = '60% Complete';
+        if(pct===100) label.textContent = '100% Complete — You\'re Entered!';
+      };
+
+      // Spots counter - simulate random decrease
+      const spotsEl = document.getElementById('spotsLeft');
+      let spots = 7;
+      setInterval(() => {
+        if (spots > 1 && Math.random() < 0.3) {
+          spots--;
+          spotsEl.textContent = spots;
+          spotsEl.classList.remove('counter-digit');
+          void spotsEl.offsetWidth;
+          spotsEl.classList.add('counter-digit');
+        }
+      }, 15000);
+
+      // Random city
+      const cities = ["New York","Los Angeles","Chicago","Houston","Miami"];
+      document.getElementById('detectedCity').textContent = cities[Math.floor(Math.random()*cities.length)];
+
+      // Exit intent
+      const overlay = document.getElementById('exitOverlay');
+      let shown = false;
+      document.addEventListener('mouseleave', (e) => {
+        if(e.clientY <= 0 && !shown) {
+          shown = true;
+          overlay.classList.add('show');
+        }
+      });
+      window.closeExitPopup = () => overlay.classList.remove('show');
+      overlay.addEventListener('click', (e) => { if(e.target === overlay) closeExitPopup(); });
+    })();
+  </script>
+</body>
+</html>
